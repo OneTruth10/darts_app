@@ -1,17 +1,20 @@
 <section class="player-header-card">
   <div class="player-info">
-    <div class="avatar-circle">D</div>
+    <% display_name = user_signed_in? ? (current_user.username.presence || current_user.email) : "GuestUser" %>
+    <% avatar_initial = display_name.to_s.strip.mb_chars.first&.upcase.presence || "G" %>
+
+    <div class="avatar-circle"><%= avatar_initial %></div>
     <div class="player-meta">
-      <div class="player-name">Kazuma Noro</div>
+      <div class="player-name"><%= display_name %></div>
       <div class="player-avg">
         <span class="avg-dots">∴</span>
-        <strong>57.81</strong>
+        <strong></strong>
         <span class="avg-badge">3DA</span>
       </div>
     </div>
   </div>
 
-  <%= link_to profile_path, class: "pill-action-btn", data: { fake_label: "Profile & QR" } do %>
+  <%= link_to profile_path, class: "pill-action-btn" do %>
     Profile
   <% end %>
 </section>

@@ -1,0 +1,74 @@
+<% display_name = @user.username.presence || @user.email %>
+<% avatar_initial = display_name.to_s.strip.mb_chars.first&.upcase.presence || "U" %>
+
+<div class="profile-page">
+  <section class="profile-card">
+    <div class="profile-top">
+      <div class="profile-avatar-box">
+        <% if @user.respond_to?(:avatar) && @user.avatar.attached? %>
+          <%= image_tag @user.avatar, alt: "#{display_name}'s avatar", class: "profile-avatar-img" %>
+        <% else %>
+          <div class="profile-avatar-fallback"><%= avatar_initial %></div>
+        <% end %>
+      </div>
+
+      <div class="profile-summary">
+        <span class="profile-label">User name</span>
+        <h1 class="profile-username"><%= display_name %></h1>
+
+        <div class="profile-actions-inline">
+          <%= link_to "Public profile", public_user_profile_path(@user), class: "btn-secondary", data: { fake_label: "Coming Soon" } %>
+        </div>
+      </div>
+    </div>
+
+    <% if @user.errors.any? %>
+      <div class="form-errors">
+        <p><%= pluralize(@user.errors.count, "error") %> prevented saving:</p>
+        <ul>
+          <% @user.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <%= form_with model: @user, url: profile_path, method: :patch, class: "profile-form" do |f| %>
+      <div class="form-group">
+        <%= f.label :username, "Change user name", class: "form-label" %>
+        <%= f.text_field :username, class: "form-input", placeholder: "Enter username" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :gravatar_email, "Change profile picture (Gravatar email)", class: "form-label" %>
+        <%= f.email_field :gravatar_email, class: "form-input", placeholder: "gravatar@example.com" %>
+      </div>
+
+      <% if @user.respond_to?(:avatar) %>
+        <div class="form-group">
+          <%= f.label :avatar, "Upload profile picture", class: "form-label" %>
+          <%= f.file_field :avatar, accept: "image/*", class: "form-file" %>
+        </div>
+      <% end %>
+
+      <div class="form-submit">
+        <%= f.submit "Save profile", class: "btn-primary" %>
+      </div>
+    <% end %>
+  </section>
+
+  <section class="profile-links-card">
+    <h2 class="section-heading">Quick links</h2>
+    <div class="profile-nav-list">
+      <%= link_to stats_path, class: "profile-nav-item" do %>
+        <span>Stats</span>
+        <span class="nav-arrow">→</span>
+      <% end %>
+
+      <%= link_to friends_path, class: "profile-nav-item" do %>
+        <span>Friends</span>
+        <span class="nav-arrow">→</span>
+      <% end %>
+    </div>
+  </section>
+</div>

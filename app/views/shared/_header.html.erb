@@ -4,6 +4,7 @@
       <summary class="icon-btn" aria-label="Menu">☰</summary>
       <div class="dropdown-menu left">
         <%= link_to "Home", root_path %>
+        <%= link_to "Play", play_match_path %>
         <%= link_to "Find player", find_player_path %>
         <%= link_to "Friends", friends_path %>
         <%= link_to "About this site", about_creator_path %>
@@ -20,10 +21,15 @@
     <details class="nav-drawer">
       <summary class="icon-btn" aria-label="Account">👤</summary>
       <div class="dropdown-menu right">
-        <%= link_to "Profile", profile_path %>
-        <%= link_to "Log in", login_path %>
-        <%= link_to "Sign up", signup_path %>
-        <%= button_to "Log out", logout_path, method: :delete, class: "fake-btn-link" %>
+        <% if user_signed_in? %>
+          <span class="menu-user"><%= current_user&.username.presence || current_user&.email || "signed in (user nil)" %></span>
+          <%= link_to "Profile", profile_path %>
+          <%= button_to "Log out", destroy_user_session_path, method: :delete, class: "fake-btn-link" %>
+        <% else %>
+          <%= link_to "Profile", profile_path %>
+          <%= link_to "Log in", new_user_session_path %>
+          <%= link_to "Sign up", new_user_registration_path %>
+        <% end %>
       </div>
     </details>
   </div>
