@@ -1,0 +1,87 @@
+<section class="player-header-card">
+  <div class="player-info">
+    <div class="avatar-circle">D</div>
+    <div class="player-meta">
+      <div class="player-name">Kazuma Noro</div>
+      <div class="player-avg">
+        <span class="avg-dots">∴</span>
+        <strong>57.81</strong>
+        <span class="avg-badge">3DA</span>
+      </div>
+    </div>
+  </div>
+
+  <%= link_to profile_path, class: "pill-action-btn", data: { fake_label: "Profile & QR" } do %>
+    Profile
+  <% end %>
+</section>
+
+<section class="split-tiles">
+  <%= link_to play_match_path, class: "tile-card tile-cyan", data: { fake_label: "Play Match (301 / 501 / 701 / 901 / Custom / Cricket)" } do %>
+    <div class="tile-top">
+      <h2 class="tile-title">PLAY<br>MATCH</h2>
+      <div class="tile-emblem">◎</div>
+    </div>
+    <p class="tile-desc">Start X01 or Cricket matches and track every leg</p>
+  <% end %>
+
+  <%= link_to practice_games_path, class: "tile-card tile-ice", data: { fake_label: "Practice Games" } do %>
+    <div class="tile-top">
+      <h2 class="tile-title">PRACTICE<br>GAMES</h2>
+      <div class="tile-emblem">⚡</div>
+    </div>
+    <p class="tile-desc">Around the Clock, 121, Random Checkout, Singles &amp; Bull</p>
+  <% end %>
+</section>
+
+<section class="feature-stack">
+  <%= link_to practice_maths_path, class: "feature-card glow-blue", data: { fake_label: "Practice Maths" } do %>
+    <div class="feature-copy">
+      <h2>CHECKOUT<br>MATHS</h2>
+      <p>Sharpen finishing routes and mental score calculations</p>
+    </div>
+    <div class="feature-visual">🎯</div>
+  <% end %>
+
+  <%= link_to stats_path, class: "feature-card glow-indigo", data: { fake_label: "Stats & Analytics" } do %>
+    <div class="feature-copy">
+      <h2>STATS &amp;<br>ANALYTICS</h2>
+      <p>Track 3-dart average, First 9, checkout %, and Cricket marks</p>
+    </div>
+    <div class="feature-visual">📈</div>
+  <% end %>
+
+  <%= link_to friends_path, class: "feature-card glow-teal", data: { fake_label: "Friends" } do %>
+    <div class="feature-copy">
+      <h2>FRIENDS &amp;<br>PLAYERS</h2>
+      <p>Manage friends, send requests, and find players</p>
+    </div>
+    <div class="feature-visual">👥</div>
+  <% end %>
+</section>
+
+<div id="preview-toast" class="preview-toast" role="status" aria-live="polite"></div>
+
+<script>
+  (() => {
+    const previewToast = document.getElementById("preview-toast");
+    let hideTimeoutId;
+
+    const showPreviewToast = (featureName) => {
+      if (!previewToast) return;
+      previewToast.textContent = `Coming soon: ${featureName}`;
+      previewToast.classList.add("is-visible");
+      clearTimeout(hideTimeoutId);
+      hideTimeoutId = setTimeout(() => {
+        previewToast.classList.remove("is-visible");
+      }, 2000);
+    };
+
+    document.querySelectorAll("[data-fake-label]").forEach((linkEl) => {
+      linkEl.addEventListener("click", (event) => {
+        event.preventDefault();
+        showPreviewToast(linkEl.dataset.fakeLabel);
+      });
+    });
+  })();
+</script>

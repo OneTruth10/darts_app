@@ -1,0 +1,96 @@
+.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(11, 17, 24, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #1e293b;
+}
+
+.header-inner {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 0.65rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    text-decoration: none;
+    color: #f8fafc;
+    font-weight: 900;
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+}
+
+.icon-btn {
+    list-style: none;
+    cursor: pointer;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #131c26;
+    border: 1px solid #1e293b;
+    color: #e2e8f0;
+    font-size: 1.05rem;
+}
+
+.icon-btn::-webkit-details-marker {
+    display: none;
+}
+
+.nav-drawer {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 0.45rem);
+    min-width: 170px;
+    background: #131c26;
+    border: 1px solid #263547;
+    border-radius: 12px;
+    padding: 0.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    z-index: 40;
+}
+
+.dropdown-menu.left {
+    left: 0;
+}
+
+.dropdown-menu.right {
+    right: 0;
+}
+
+.dropdown-menu a,
+.fake-btn-link {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 0.75rem;
+    border-radius: 8px;
+    color: #e2e8f0;
+    text-decoration: none;
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.dropdown-menu a:active,
+.fake-btn-link:active {
+    background: #1e293b;
+}

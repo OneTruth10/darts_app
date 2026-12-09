@@ -1,14 +1,28 @@
 Rails.application.routes.draw do
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  root "home#index"
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
 
-  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
-  # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-  # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
+  # Main navigation
+  get "/play",        to: "home#index", as: :play_match
+  get "/practice",    to: "home#index", as: :practice_games
+  get "/maths",       to: "home#index", as: :practice_maths
+  get "/profile",     to: "home#index", as: :profile
+  get "/stats",       to: "home#index", as: :stats
+  get "/player",      to: "home#index", as: :find_player
+  get "/friends",     to: "home#index", as: :friends
+  get "/about",       to: "home#index", as: :about_creator
+  
+  # Header
+  get "/login",       to: "home#index", as: :login
+  delete "/logout",   to: "home#index", as: :logout
+  get "/signup",      to: "home#index", as: :signup
+  get "/friend/chat", to: "home#index", as: :friends_chat
 
-  # Defines the root path route ("/")
-  # root "posts#index"
+  # Footer
+  get "/contact",     to: "home#index", as: :contact
+  get "/rules",       to: "home#index", as: :rules
+
 end

@@ -1,0 +1,30 @@
+<header class="app-header">
+  <div class="header-inner">
+    <details class="nav-drawer">
+      <summary class="icon-btn" aria-label="Menu">☰</summary>
+      <div class="dropdown-menu left">
+        <%= link_to "Home", root_path %>
+        <%= link_to "Find player", find_player_path %>
+        <%= link_to "Friends", friends_path %>
+        <%= link_to "About this site", about_creator_path %>
+        <%= link_to "Rules", rules_path %>
+        <%= link_to "Contact", contact_path %>
+      </div>
+    </details>
+
+    <%= link_to root_path, class: "brand-logo" do %>
+      <span class="logo-mark">🎯</span>
+      <span class="logo-text">DARTS HUB</span>
+    <% end %>
+
+    <details class="nav-drawer">
+      <summary class="icon-btn" aria-label="Account">👤</summary>
+      <div class="dropdown-menu right">
+        <%= link_to "Profile", profile_path %>
+        <%= link_to "Log in", login_path %>
+        <%= link_to "Sign up", signup_path %>
+        <%= button_to "Log out", logout_path, method: :delete, class: "fake-btn-link" %>
+      </div>
+    </details>
+  </div>
+</header>

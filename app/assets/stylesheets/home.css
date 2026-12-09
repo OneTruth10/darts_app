@@ -1,0 +1,309 @@
+/* Player Profile Strip */
+.player-header-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+}
+
+.player-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.avatar-circle {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #bae6fd, #38bdf8);
+    color: #0b1118;
+    font-weight: 900;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.player-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 0.15rem;
+}
+
+.player-avg {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 1.05rem;
+    color: #38bdf8;
+}
+
+.avg-dots {
+    color: #0ea5e9;
+    font-weight: 900;
+}
+
+.avg-badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.1rem 0.4rem;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.16);
+    color: #7dd3fc;
+}
+
+.pill-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 1rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #2563eb, #0284c7);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+}
+
+.pill-action-btn:active {
+    transform: scale(0.97);
+}
+
+/* Quest / Challenge Banner */
+.quest-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.6rem 0.85rem;
+    margin-bottom: 1rem;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #102a43 0%, #163a5f 50%, #102a43 100%);
+    border: 1px solid #264d73;
+    cursor: pointer;
+}
+
+.quest-left {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 0;
+}
+
+.level-orb {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #7dd3fc, #0284c7);
+    border: 2px solid #bae6fd;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+}
+
+.quest-title {
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+    color: #f0f9ff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.quest-progress {
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: #7dd3fc;
+    flex-shrink: 0;
+}
+
+/* 2-Column Split Tiles */
+.split-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    align-items: stretch;
+    margin-bottom: 0.85rem;
+}
+
+.tile-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+.online-pill {
+    align-self: flex-end;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    background: #131c26;
+    border: 1px solid #263547;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    margin-bottom: 0.35rem;
+}
+
+.online-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #38bdf8;
+    box-shadow: 0 0 8px #38bdf8;
+}
+
+.tile-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 148px;
+    padding: 0.95rem;
+    border-radius: 16px;
+    text-decoration: none;
+    transition: transform 0.1s ease;
+}
+
+.tile-card:active {
+    transform: scale(0.98);
+}
+
+.tile-cyan {
+    background: linear-gradient(155deg, #0284c7 0%, #1d4ed8 100%);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(29, 78, 216, 0.28);
+}
+
+.tile-ice {
+    background: linear-gradient(155deg, #38bdf8 0%, #0ea5e9 100%);
+    color: #08121e;
+    box-shadow: 0 8px 20px rgba(14, 165, 233, 0.25);
+}
+
+.tile-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.4rem;
+}
+
+.tile-title {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.05;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+}
+
+.tile-emblem {
+    font-size: 1.75rem;
+    line-height: 1;
+    opacity: 0.9;
+}
+
+.tile-desc {
+    margin: 0.75rem 0 0;
+    font-size: 0.78rem;
+    line-height: 1.35;
+    font-weight: 600;
+    opacity: 0.92;
+}
+
+/* Full-width Feature Cards */
+.feature-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.feature-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    min-height: 126px;
+    padding: 1.1rem 1.15rem;
+    border-radius: 16px;
+    border: 1px solid #1e293b;
+    text-decoration: none;
+    color: #f8fafc;
+    transition: transform 0.1s ease;
+}
+
+.feature-card:active {
+    transform: scale(0.985);
+}
+
+.feature-card.glow-blue {
+    background: linear-gradient(135deg, #131c26 45%, #0c3559 100%);
+    border-color: #1e3a5f;
+}
+
+.feature-card.glow-indigo {
+    background: linear-gradient(135deg, #131c26 45%, #1e2959 100%);
+    border-color: #2c3a75;
+}
+
+.feature-card.glow-teal {
+    background: linear-gradient(135deg, #131c26 45%, #0d3b4c 100%);
+    border-color: #1b4d63;
+}
+
+.feature-copy h2 {
+    margin: 0 0 0.4rem;
+    font-size: 1.35rem;
+    line-height: 1.05;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+}
+
+.feature-copy p {
+    margin: 0;
+    font-size: 0.82rem;
+    color: #cbd5e1;
+    line-height: 1.4;
+}
+
+.feature-visual {
+    font-size: 2.6rem;
+    flex-shrink: 0;
+    filter: drop-shadow(0 6px 14px rgba(56, 189, 248, 0.35));
+}
+
+/* Preview Toast */
+.preview-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 76px;
+    transform: translate(-50%, 14px);
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid #38bdf8;
+    border-radius: 999px;
+    padding: 0.55rem 1rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    z-index: 50;
+}
+
+.preview-toast.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
