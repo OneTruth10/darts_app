@@ -14,7 +14,7 @@ Rails.application.routes.draw do
   get "/player",      to: "home#index", as: :find_player
   get "/friends",     to: "home#index", as: :friends
   get "/about",       to: "home#index", as: :about_creator
-  
+
   # Header
   get "/login",       to: "home#index", as: :login
   delete "/logout",   to: "home#index", as: :logout
@@ -24,5 +24,4 @@ Rails.application.routes.draw do
   # Footer
   get "/contact",     to: "home#index", as: :contact
   get "/rules",       to: "home#index", as: :rules
-
 end
