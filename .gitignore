@@ -1,0 +1,12 @@
+/config/master.key
+/config/credentials/*.key
+/public/system
+/public/uploads
+/storage/*
+!/storage/.keep
+/tmp/*
+!/tmp/.keep
+/log/*
+!/log/.keep
+/node_modules
+.DS_Store
