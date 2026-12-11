@@ -16,7 +16,8 @@ Rails.application.routes.draw do
   patch "/profile",   to: "users#update_profile"
   get "/users/:id",   to: "users#show", as: :public_user_profile
   get "/stats",       to: "home#index", as: :stats
-  get "/player",      to: "home#index", as: :find_player
+  get "/player",       to: "users#index", as: :find_player
+  post "/player",      to: "users#index"
   get "/friends",     to: "home#index", as: :friends
   get "/about",       to: "home#index", as: :about_creator
 

@@ -1,0 +1,61 @@
+<% display_name = @user.username.presence || "Player ##{@user.id}" %>
+<% avatar_initial = display_name.to_s.strip.mb_chars.first&.upcase.presence || "U" %>
+<% gravatar_url = gravatar_url_for(@user, size: 160) %>
+<% is_own_profile = user_signed_in? && current_user == @user %>
+
+<div class="profile-page">
+  <section class="profile-card">
+    <div class="profile-top">
+      <div class="profile-avatar-box">
+        <% if @user.respond_to?(:avatar) && @user.avatar.attached? %>
+          <%= image_tag @user.avatar, alt: "#{display_name}'s avatar", class: "profile-avatar-img" %>
+        <% elsif gravatar_url.present? %>
+          <div class="profile-avatar-stack">
+            <div class="profile-avatar-fallback"><%= avatar_initial %></div>
+            <%= image_tag gravatar_url,
+                  alt: "#{display_name}'s Gravatar",
+                  class: "profile-avatar-img profile-avatar-overlay",
+                  loading: "lazy",
+                  onerror: "this.style.display='none'" %>
+          </div>
+        <% else %>
+          <div class="profile-avatar-fallback"><%= avatar_initial %></div>
+        <% end %>
+      </div>
+
+      <div class="profile-summary">
+        <span class="profile-label">Public Profile</span>
+        <h1 class="profile-username"><%= display_name %></h1>
+
+        <div class="profile-actions-inline">
+          <% if is_own_profile %>
+            <%= link_to "Edit profile", profile_path, class: "btn-secondary" %>
+          <% end %>
+          <%= link_to "Back to Home", root_path, class: "btn-secondary" %>
+        </div>
+      </div>
+    </div>
+
+    <% if @user.respond_to?(:note) && @user.note.present? %>
+      <div class="public-note-box">
+        <span class="profile-label">Bio / Note</span>
+        <p class="public-note-text"><%= simple_format(@user.note) %></p>
+      </div>
+    <% end %>
+  </section>
+
+  <section class="profile-links-card">
+    <h2 class="section-heading">Player links</h2>
+    <div class="profile-nav-list">
+      <%= link_to stats_path, class: "profile-nav-item" do %>
+        <span>Stats</span>
+        <span class="nav-arrow">→</span>
+      <% end %>
+
+      <%= link_to friends_path, class: "profile-nav-item" do %>
+        <span>Friends</span>
+        <span class="nav-arrow">→</span>
+      <% end %>
+    </div>
+  </section>
+</div>

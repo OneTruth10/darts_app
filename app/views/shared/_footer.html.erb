@@ -7,9 +7,9 @@
     <span class="nav-icon">◎</span>
     <span class="nav-label">Play</span>
   <% end %>
-  <%= link_to practice_games_path, class: "bottom-nav-item", data: { fake_label: "Practice" } do %>
-    <span class="nav-icon">⚡</span>
-    <span class="nav-label">Practice</span>
+  <%= link_to find_player_path, class: "bottom-nav-item #{'active' if current_page?(find_player_path)}" do %>
+    <span class="nav-icon">🔍</span>
+    <span class="nav-label">Find</span>
   <% end %>
   <%= link_to stats_path, class: "bottom-nav-item", data: { fake_label: "Stats" } do %>
     <span class="nav-icon">📈</span>

@@ -207,3 +207,71 @@
 .nav-arrow {
     color: #94a3b8;
 }
+.profile-edit-details {
+    margin-top: 0.25rem;
+}
+
+.btn-edit {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.45rem 0.9rem;
+    border-radius: 8px;
+    background: #0b1118;
+    border: 1px solid #334155;
+    color: #f1f5f9;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-edit::-webkit-details-marker {
+    display: none;
+}
+
+.btn-edit:hover {
+    background: #1e293b;
+    border-color: #475569;
+}
+
+.profile-edit-details[open] .btn-edit {
+    background: #1e293b;
+    border-color: #38bdf8;
+    color: #e0f2fe;
+}
+
+.profile-edit-panel {
+    margin-top: 0.9rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid #1e293b;
+}
+.profile-avatar-stack {
+    position: relative;
+    width: 64px;
+    height: 64px;
+}
+
+.profile-avatar-overlay {
+    position: absolute;
+    inset: 0;
+}
+
+.public-note-box {
+    padding-top: 0.85rem;
+    border-top: 1px solid #1e293b;
+}
+
+.public-note-text {
+    margin: 0.25rem 0 0;
+    color: #e2e8f0;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    word-break: break-word;
+}
+
+.public-note-text p:last-child {
+    margin-bottom: 0;
+}
