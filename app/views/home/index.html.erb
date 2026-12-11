@@ -1,9 +1,27 @@
+<% active_user = defined?(@user) && @user.present? ? @user : (user_signed_in? ? current_user : nil) %>
+<% display_name = active_user ? (active_user.username.presence || active_user.email) : "GuestUser" %>
+<% avatar_initial = display_name.to_s.strip.mb_chars.first&.upcase.presence || "G" %>
+<% gravatar_url = active_user ? gravatar_url_for(active_user, size: 128) : nil %>
+
 <section class="player-header-card">
   <div class="player-info">
-    <% display_name = user_signed_in? ? (current_user.username.presence || current_user.email) : "GuestUser" %>
-    <% avatar_initial = display_name.to_s.strip.mb_chars.first&.upcase.presence || "G" %>
+    <div class="avatar-circle">
+      <% if active_user&.respond_to?(:avatar) && active_user.avatar.attached? %>
+        <%= image_tag active_user.avatar, alt: "#{display_name}'s avatar", class: "avatar-img" %>
+      <% elsif gravatar_url.present? %>
+        <div class="avatar-stack">
+          <span class="avatar-initial"><%= avatar_initial %></span>
+          <%= image_tag gravatar_url,
+                alt: "#{display_name}'s Gravatar",
+                class: "avatar-img avatar-overlay",
+                loading: "lazy",
+                onerror: "this.style.display='none'" %>
+        </div>
+      <% else %>
+        <span class="avatar-initial"><%= avatar_initial %></span>
+      <% end %>
+    </div>
 
-    <div class="avatar-circle"><%= avatar_initial %></div>
     <div class="player-meta">
       <div class="player-name"><%= display_name %></div>
       <div class="player-avg">

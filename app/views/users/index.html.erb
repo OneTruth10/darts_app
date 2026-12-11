@@ -1,0 +1,90 @@
+<div class="profile-page">
+  <section class="profile-card">
+    <h1 class="profile-username">Find Player</h1>
+    <p class="profile-label">Search players by username to view their public profile.</p>
+
+    <%= form_with url: find_player_path, method: :get, local: true, class: "profile-form" do |f| %>
+      <div class="form-group">
+        <%= f.label :q, "Username", class: "form-label" %>
+        <%= f.text_field :q,
+              value: @query,
+              class: "form-input",
+              placeholder: "Enter username...",
+              autofocus: true %>
+      </div>
+
+      <div class="form-submit">
+        <%= f.submit "Search", class: "btn-primary" %>
+      </div>
+    <% end %>
+  </section>
+
+<% if @query.present? %>
+  <section class="profile-links-card">
+    <h2 class="section-heading">Search results (<%= @users.size %>)</h2>
+
+    <% if @users.any? %>
+      <div class="player-result-list">
+        <% @users.each do |user| %>
+          <% name = user.username.presence || "Player ##{user.id}" %>
+          <% initial = name.to_s.strip.grapheme_clusters.first&.upcase.presence || "U" %>
+          <% gravatar = gravatar_url_for(user, size: 80) %>
+          <% is_self = user_signed_in? && user == current_user %>
+
+          <div class="player-result-row">
+            <%= link_to (is_self ? profile_path : public_user_profile_path(user)), class: "player-result-main" do %>
+              <span class="search-mini-avatar">
+                <% if gravatar.present? %>
+                  <%= image_tag gravatar,
+                        alt: "#{name}'s avatar",
+                        class: "search-mini-avatar-img",
+                        loading: "lazy",
+                        onerror: "this.style.display='none'" %>
+                <% end %>
+                <span><%= initial %></span>
+              </span>
+              <span class="player-result-name"><%= name %></span>
+            <% end %>
+
+            <% if is_self %>
+              <%= link_to "Profile", profile_path, class: "self-profile-btn" %>
+            <% else %>
+              <button type="button"
+                      class="dummy-follow-btn"
+                      aria-pressed="false"
+                      data-dummy-follow
+                      data-fake_label="Follow feature">
+                Follow
+              </button>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="profile-label">No players found matching "<%= @query %>".</p>
+    <% end %>
+  </section>
+<% end %>
+
+<script>
+  (() => {
+    const bindDummyFollow = () => {
+      document.querySelectorAll("[data-dummy-follow]").forEach((btn) => {
+        if (btn.dataset.bound === "true") return;
+        btn.dataset.bound = "true";
+
+        btn.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+
+          const following = btn.classList.toggle("is-following");
+          btn.setAttribute("aria-pressed", String(following));
+          btn.textContent = following ? "Following" : "Follow";
+        });
+      });
+    };
+
+    document.addEventListener("turbo:load", bindDummyFollow);
+    document.addEventListener("DOMContentLoaded", bindDummyFollow);
+  })();
+</script>

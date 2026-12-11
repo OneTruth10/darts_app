@@ -1,36 +1,102 @@
+<% drawer_user = user_signed_in? ? current_user : nil %>
+<% drawer_name = drawer_user ? (drawer_user.username.presence || drawer_user.email) : "GuestUser" %>
+<% drawer_initial = drawer_name.to_s.strip.mb_chars.first&.upcase.presence || "G" %>
+<% drawer_gravatar = drawer_user ? gravatar_url_for(drawer_user, size: 96) : nil %>
+
 <header class="app-header">
   <div class="header-inner">
-    <details class="nav-drawer">
-      <summary class="icon-btn" aria-label="Menu">☰</summary>
-      <div class="dropdown-menu left">
-        <%= link_to "Home", root_path %>
-        <%= link_to "Play", play_match_path %>
-        <%= link_to "Find player", find_player_path %>
-        <%= link_to "Friends", friends_path %>
-        <%= link_to "About this site", about_creator_path %>
-        <%= link_to "Rules", rules_path %>
-        <%= link_to "Contact", contact_path %>
-      </div>
-    </details>
+    <div class="header-left">
+      <button type="button"
+              class="drawer-toggle-btn"
+              aria-label="Open menu"
+              aria-controls="side-drawer"
+              aria-expanded="false"
+              data-drawer-open>
+        ☰
+      </button>
 
-    <%= link_to root_path, class: "brand-logo" do %>
-      <span class="logo-mark">🎯</span>
-      <span class="logo-text">DARTS HUB</span>
-    <% end %>
+      <%= link_to "DARTS", root_path, class: "header-brand" %>
+    </div>
 
-    <details class="nav-drawer">
-      <summary class="icon-btn" aria-label="Account">👤</summary>
-      <div class="dropdown-menu right">
-        <% if user_signed_in? %>
-          <span class="menu-user"><%= current_user&.username.presence || current_user&.email || "signed in (user nil)" %></span>
-          <%= link_to "Profile", profile_path %>
-          <%= button_to "Log out", destroy_user_session_path, method: :delete, class: "fake-btn-link" %>
-        <% else %>
-          <%= link_to "Profile", profile_path %>
-          <%= link_to "Log in", new_user_session_path %>
-          <%= link_to "Sign up", new_user_registration_path %>
-        <% end %>
-      </div>
-    </details>
+    <div class="header-right">
+      <%= link_to find_player_path,
+            class: "header-search-btn #{'is-active' if current_page?(find_player_path)}",
+            aria: { label: "Find players" },
+            title: "Find players" do %>
+        🔍
+      <% end %>
+
+      <% if user_signed_in? %>
+        <%= link_to (current_user.username.presence || "Profile"), profile_path, class: "header-profile-link" %>
+      <% else %>
+        <%= link_to "Log in", new_user_session_path, class: "header-profile-link" %>
+      <% end %>
+    </div>
   </div>
 </header>
+
+<div class="drawer-backdrop" data-drawer-backdrop hidden></div>
+
+<aside id="side-drawer" class="side-drawer" aria-hidden="true" data-side-drawer>
+  <div class="drawer-header">
+    <div class="drawer-user-info">
+      <div class="drawer-avatar">
+        <% if drawer_gravatar.present? %>
+          <%= image_tag drawer_gravatar,
+                alt: "#{drawer_name}'s avatar",
+                class: "drawer-avatar-img",
+                loading: "lazy",
+                onerror: "this.style.display='none'" %>
+        <% end %>
+        <span><%= drawer_initial %></span>
+      </div>
+      <div class="drawer-user-name"><%= drawer_name %></div>
+    </div>
+
+    <button type="button" class="drawer-close-btn" aria-label="Close menu" data-drawer-close>
+      ✕
+    </button>
+  </div>
+
+  <nav class="drawer-nav" aria-label="Main navigation">
+    <%= link_to root_path, class: "drawer-nav-link #{'is-active' if current_page?(root_path)}" do %>
+      <span>HOME</span>
+    <% end %>
+
+    <%= link_to play_match_path, class: "drawer-nav-link", data: { fake_label: "Play Match" } do %>
+      <span>PLAY MATCH</span>
+    <% end %>
+
+    <%= link_to practice_games_path, class: "drawer-nav-link", data: { fake_label: "Practice Games" } do %>
+      <span>PRACTICE GAMES</span>
+    <% end %>
+
+    <%= link_to practice_maths_path, class: "drawer-nav-link", data: { fake_label: "Checkout Maths" } do %>
+      <span>CHECKOUT MATHS</span>
+    <% end %>
+
+    <%= link_to stats_path, class: "drawer-nav-link", data: { fake_label: "Stats & Analytics" } do %>
+      <span>STATS</span>
+    <% end %>
+
+    <%= link_to friends_path, class: "drawer-nav-link", data: { fake_label: "Friends" } do %>
+      <span>FRIENDS</span>
+    <% end %>
+
+    <%= link_to find_player_path, class: "drawer-nav-link #{'is-active' if current_page?(find_player_path)}" do %>
+      <span>FIND PLAYER</span>
+    <% end %>
+
+    <%= link_to profile_path, class: "drawer-nav-link #{'is-active' if current_page?(profile_path)}" do %>
+      <span>PROFILE</span>
+    <% end %>
+  </nav>
+
+  <div class="drawer-footer">
+    <% if user_signed_in? %>
+      <%= button_to "LOG OUT", destroy_user_session_path, method: :delete, class: "drawer-auth-btn" %>
+    <% else %>
+      <%= link_to "LOG IN", new_user_session_path, class: "drawer-auth-btn" %>
+    <% end %>
+  </div>
+</aside>
