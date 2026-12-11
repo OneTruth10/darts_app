@@ -1,5 +1,8 @@
 Rails.application.routes.draw do
   root "home#index"
+  devise_for :users, controllers: {
+              registrations: "users/registrations"
+  }
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.
@@ -9,16 +12,15 @@ Rails.application.routes.draw do
   get "/play",        to: "home#index", as: :play_match
   get "/practice",    to: "home#index", as: :practice_games
   get "/maths",       to: "home#index", as: :practice_maths
-  get "/profile",     to: "home#index", as: :profile
+  get "/profile",     to: "users#profile", as: :profile
+  patch "/profile",   to: "users#update_profile"
+  get "/users/:id",   to: "users#show", as: :public_user_profile
   get "/stats",       to: "home#index", as: :stats
   get "/player",      to: "home#index", as: :find_player
   get "/friends",     to: "home#index", as: :friends
   get "/about",       to: "home#index", as: :about_creator
 
   # Header
-  get "/login",       to: "home#index", as: :login
-  delete "/logout",   to: "home#index", as: :logout
-  get "/signup",      to: "home#index", as: :signup
   get "/friend/chat", to: "home#index", as: :friends_chat
 
   # Footer
