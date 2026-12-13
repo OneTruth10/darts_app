@@ -9,7 +9,8 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
 
   # Main navigation
-  get "/play",        to: "home#index", as: :play_match
+  get "/play",        to: "home#index", as: :play
+  get "/match",       to: "home#index", as: :match
   get "/practice",    to: "home#index", as: :practice_games
   get "/maths",       to: "home#index", as: :practice_maths
   get "/profile",     to: "users#profile", as: :profile
